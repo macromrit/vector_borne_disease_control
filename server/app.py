@@ -49,7 +49,7 @@ app = create_app(
     VectorBorneDiseaseControlAction,
     VectorBorneDiseaseControlObservation,
     env_name="vector_borne_disease_control",
-    max_concurrent_envs=1,  # increase this number to allow more concurrent WebSocket sessions
+    max_concurrent_envs=5,  # increase this number to allow more concurrent WebSocket sessions
 )
 
 

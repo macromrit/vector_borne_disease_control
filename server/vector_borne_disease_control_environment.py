@@ -41,12 +41,14 @@ except ImportError:
 MIN_ZONES = 25
 MAX_ZONES = 75
 MAX_STEPS = 30           # 1 episode = 1 month (1 step = 1 day)
-INITIAL_SPRAY = 50
-INITIAL_TRAPS = 20
-TREATMENT_DURATION = 3   # spray effective for 3 days
-TRAP_DURATION = 5        # trap effective for 5 days
+MIN_SPRAY = 2
+MAX_SPRAY = 10
+MIN_TRAPS = 2
+MAX_TRAPS = 10
+TREATMENT_DURATION = 2   # spray effective for 2 days
+TRAP_DURATION = 3        # trap effective for 3 days
 
-INITIAL_INFESTED_RATIO = 0.10  # fraction of zones seeded as infested at reset
+INITIAL_INFESTED_RATIO = 0.30  # fraction of zones seeded as infested at reset
 
 # Population tiers  (LOW, MEDIUM, HIGH)
 _POP_RANGES = [(3_000, 8_000), (15_000, 30_000), (50_000, 100_000)]
@@ -105,8 +107,8 @@ class VectorBorneDiseaseControlEnvironment(Environment):
         self._treatment_timer: List[int] = [0] * n
         self._trap_timer:      List[int] = [0] * n
 
-        self._remaining_spray = INITIAL_SPRAY
-        self._remaining_traps = INITIAL_TRAPS
+        self._remaining_spray = random.randint(MIN_SPRAY, MAX_SPRAY)
+        self._remaining_traps = random.randint(MIN_TRAPS, MAX_TRAPS)
         self._step = 0
         self._done = False
         self._cumulative_avg_infestation = 0.0
