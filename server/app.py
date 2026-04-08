@@ -49,7 +49,7 @@ app = create_app(
     VectorBorneDiseaseControlAction,
     VectorBorneDiseaseControlObservation,
     env_name="vector_borne_disease_control",
-    max_concurrent_envs=5,  # increase this number to allow more concurrent WebSocket sessions
+    max_concurrent_envs=2,  # increase this number to allow more concurrent WebSocket sessions
 )
 
 
@@ -79,6 +79,7 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser()
+
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     main(port=args.port)
